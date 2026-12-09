@@ -18,4 +18,4 @@ These reports document design choices, simulation, hardware results, and open ch
 
 ## Course Project
 
-My [laser tag system](projects.qmd#laser-tag-system) extends this work with an STM32, FPGA, custom PCB, IR blasters and receivers, and a local Wi-Fi scoreboard. The system is in development.
+[Cowboy Showdown](laser-tag.qmd) brings these labs together in a two-player IR quick-draw game. An FPGA encodes and decodes the IR packets, an STM32 runs the game with DMA audio and an I²C LCD, and two ESP8266s keep both units' "DRAW!" in sync and serve a phone scoreboard.

@@ -1,0 +1,127 @@
+---
+title: "Cowboy Showdown: IR Laser Tag Duel"
+subtitle: "E155 Microprocessors final project · FPGA, STM32, IR, and Wi-Fi"
+toc: true
+toc-depth: 3
+---
+
+[← Back to all projects](projects.qmd)
+
+```{=html}
+<section class="project-overview" aria-label="Project overview">
+  <div class="project-overview-media">
+    <img src="Images/lasertag/duel-win.jpg" alt="Player unit with its LCD showing YOU WIN! Shot 463 ms, next to the orange 3D-printed blaster">
+  </div>
+  <div class="project-overview-body">
+    <span class="tag">E155 · Microprocessors final project · 2026</span>
+    <p><strong>The game</strong><br>
+    A two-player infrared quick-draw. Both units play an intro, wait a random 2–5 seconds, and shout "DRAW!" at the same moment. The first player to land a shot wins. Firing early loses.</p>
+    <p><strong>The hardware</strong><br>
+    Each player has a 3D-printed blaster and a vest unit with an iCE40 UP5K FPGA, an STM32L432KC, a 16×2 LCD, a speaker, and an ESP8266 that links the two units and serves a phone scoreboard.</p>
+    <p><strong>Engineering areas</strong><br>
+    SystemVerilog IR encoding and decoding, interrupt-driven embedded C, DMA audio, I²C peripherals, UART, and Wi-Fi time synchronization.</p>
+    <div class="project-links">
+      <a class="action action-primary" href="https://github.com/bphung-01/Laser_Tag_Code_PCB" target="_blank" rel="noopener">Code repository</a>
+    </div>
+  </div>
+</section>
+```
+
+::: {.project-facts}
+<div><span>IR carrier</span><strong>38 kHz</strong></div>
+<div><span>Hit range tested</span><strong>3 ft indoors</strong></div>
+<div><span>Audio</span><strong>8 kHz DAC + DMA</strong></div>
+<div><span>Status</span><strong>Working · final checkoff</strong></div>
+:::
+
+## From laser tag to a quick-draw duel
+
+We originally proposed free-roaming laser tag with three lives per player. At the midpoint checkoff, we changed it to a **cowboy showdown** that would be more engaging for E155 demo day. Players stand facing each other, wait for "DRAW!", then raise their blasters and fire. Each player gets one shot. The LCD shows the reaction time from "DRAW!" to the shot in milliseconds, so every round produces a number to beat.
+
+## Hardware
+
+::: {.fig-grid}
+::: {.fig-card}
+![](Images/lasertag/blaster.jpg){fig-alt="Orange 3D-printed pistol-grip blaster holding a black perfboard with an IR LED, a purple BMI160 IMU breakout, and a push button, with a twisted wire harness leaving the grip"}
+
+**Blaster.** A 3D-printed pistol grip carries the IR LED (driven through a 2N3906 transistor), the trigger switch, and a BMI160 IMU. A twisted harness runs through the grip to the vest.
+:::
+
+::: {.fig-card}
+![](Images/lasertag/duel-win.jpg){fig-alt="Purple vest unit with the E155 board, a blue LCD reading YOU WIN! Shot 463 ms, and a speaker, with the blaster beside it"}
+
+**Vest unit, proof of concept.** After a round, the winner's LCD shows the reaction time, here **463 ms** from "DRAW!" to the hit. The TSOP4838 IR receiver sits beside the board as the single hit zone.
+:::
+:::
+
+::: {.fig-wide}
+![](Images/lasertag/schematic.jpg){fig-alt="Schematic connecting the FPGA to the IR LED, trigger, TSOP4838 receiver, and MCU; the MCU connects to the ESP8266 over UART, an LM386 speaker amplifier, the LCD, and the IMU"}
+
+**Schematic.** The FPGA handles the trigger, IR LED, and IR receiver, and signals the MCU on two interrupt lines (`fire_int`, `hit_int`). The MCU drives the LM386 speaker amplifier from its DAC (PA5), talks to the ESP8266 over USART1, and reads the LCD and IMU over I²C.
+:::
+
+## System architecture
+
+::: {.fig-wide}
+![](Images/lasertag/block-diagram.jpg){fig-alt="Block diagram: FPGA blocks for synchronize and debounce, IR encoder, IR decoder, and hit filter; MCU blocks for fire and hit interrupts, game state, audio playback, LCD animations, I2C, and USART to the ESP8266 scoreboard"}
+
+**Block diagram.** The FPGA handles all of the timing-critical IR work. The MCU runs the game, audio, display, and Wi-Fi link. Blue blocks are FPGA logic and red blocks are MCU firmware.
+:::
+
+The split puts each job where it fits. Generating a 38 kHz carrier and measuring burst widths to a few microseconds is easy for a 24 MHz FPGA state machine. The MCU only ever sees two clean events: **"I fired"** and **"I was hit by the other player."** The SPI link from the original design is still in the repository, but the final build doesn't use it. The interrupt lines carry everything the game needs.
+
+### FPGA: IR packets
+
+Each shot is one packet: a **1.8 ms header**, then 8 bits, MSB first, made of the player's 4-bit ID and its complement. A `1` is a 1.2 ms burst and a `0` is a 0.6 ms burst, with 0.6 ms of silence after each burst. Player 1 is `1010`, so it sends `1010 0101`. Player 2 is `1100`, so it sends `1100 0011`. Every burst is modulated at **37.97 kHz** (24 MHz ÷ 632) for the TSOP4838 receiver, and a 4.8 ms gap after each packet sets the minimum time between shots.
+
+::: {.fig-wide}
+![](Images/lasertag/ir-packet-scope.jpg){fig-alt="Oscilloscope trace of the IR receiver output, annotated with a 1.8 ms header, 1.2 ms one bits, 0.6 ms zero bits, and the bit pattern 1010 0101 labeled Player 1"}
+
+**Receiver output for one Player 1 shot.** The 1.8 ms header is followed by `1010 0101`: the ID, then its complement. The receiver output goes low while the carrier is present.
+:::
+
+The decoder synchronizes the receiver output, measures each low pulse, and classifies it with wide windows: 0.3–0.9 ms is a `0`, 0.9–1.5 ms is a `1`, and 1.5–2.1 ms is a header. Pulses outside those windows, or a gap of more than 1.2 ms in the middle of a packet, reset the decoder. A packet only counts if the second nibble is the exact complement of the first **and** the ID belongs to the *other* player. As a result, a player's own shots, reflections, and stray remotes are ignored. In testing, an iPhone IR blaster was rejected. A valid hit becomes a 1 ms pulse on `hit_int`. The trigger has a 20 ms debounce lockout, and the encoder's busy signal raises `fire_int` once per shot. Testbenches cover the encoder, the decoder, the top level, and the SPI module.
+
+### MCU: the duel state machine
+
+The STM32 runs a non-blocking main loop driven by a 1 ms SysTick. Each round follows this path (dashed lines are early-fire losses):
+
+```{mermaid}
+flowchart LR
+  I[Idle] -->|Start| N[Intro sound]
+  N --> W["Random wait<br>2–5 s"]
+  W --> D["DRAW!"]
+  D -->|trigger| S[Shot]
+  S --> R[Result]
+  D -->|hit or 5 s timeout| R
+  N -.->|fired early| R
+  W -.->|fired early| R
+  R -->|1.5 s| I
+```
+
+- **Audio.** TIM6 triggers the DAC at 8 kHz while DMA streams 8-bit samples from flash. The intro, "DRAW!", shot, hit, win, and lose clips were converted from WAV to C arrays with a Python script. A small queue lets the hit sound play right after a shot sound that is still playing, followed by the "you lose" clip.
+- **LCD.** On a valid hit, blocks burst out from the center of the 16×2 display, then "** HIT! **" appears while the backlight flashes. The winner sees `YOU WIN!` and `Shot ___ ms`. The loser sees `YOU LOSE` and `Hit at ___ ms`, or the reason they lost, such as "Fired too early".
+- **IMU misfires.** The BMI160 driver tracks how far the gun swings before "DRAW!" (limit 70°) and the barrel angle at the shot (±30°). Both checks are behind a build switch, and the build in the repository has them turned off.
+
+### Wi-Fi: one button, two units, one "DRAW!"
+
+Player 1's ESP8266 creates the game's Wi-Fi network and serves a **Cowboy Duel** page at `192.168.4.1`. Pressing **Start duel** on a phone starts both units. The page then polls the status every 500 ms and shows each round's result and the reason for it.
+
+The two MCUs exchange short text messages over UART and Wi-Fi: `START,<wait>`, `ACK,<wait>`, `LOST,<reason>`, and `LINK,<up>`. The hardest requirement was that **both speakers say "DRAW!" at the same moment.** The unit that starts the round chooses the random wait and sends it in `START`. The other unit starts its own countdown as soon as `START` arrives and replies with `ACK`. The starting unit measures the round-trip time and adds **half of it** to its own wait, which cancels the one-way Wi-Fi delay. In testing, the two calls sounded like one.
+
+Lost messages are handled explicitly. `START` is resent after 300 ms without an `ACK`, up to three tries, after which the LCD shows "No link". `LOST` is sent three times, 50 ms apart. If both players lose in the same round, the result is "No winner".
+
+## Results
+
+At the final checkoff, all twelve proposed specifications were demonstrated:
+
+| Area | Result |
+|---|---|
+| IR | Hits registered at **3 ft** indoors with the lab lights on; own shots and an iPhone IR blaster were rejected |
+| Game logic | Intro, then a random 2–5 s wait, then a synchronized "DRAW!" heard as a single sound; firing early loses |
+| Feedback | Flashing hit animation, hit sound, win and lose audio with LCD messages, and the shot time in milliseconds |
+| Web | A phone joins the game network, starts a round on both units with one button, and sees who won and why |
+
+## Code
+
+All SystemVerilog, testbenches, and STM32 firmware for both boards are in the [Laser_Tag_Code_PCB repository](https://github.com/bphung-01/Laser_Tag_Code_PCB). The two boards run the same code except for the player ID, set in `ir_test_top.sv` and `duel.c`.

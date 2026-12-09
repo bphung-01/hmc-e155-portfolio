@@ -24,7 +24,7 @@ subtitle: "Engineering work, teams, and tools"
 </section>
 ```
 
-![Manufactured pediatric bronchoscope prototype.](Images/bronchoscope/bronchoscope-prototype.png){.sponsored-device fig-alt="Manufactured pediatric bronchoscope prototype"}
+![Three-channel bronchoscope tube with anesthesia port, current CAD design.](Images/bronchoscope/tube-side.png){.sponsored-device fig-alt="CAD side view of the three-channel pediatric bronchoscope tube with a curved anesthesia port"}
 
 ## Data Pillar
 **Engineering Intern · May–August 2026**

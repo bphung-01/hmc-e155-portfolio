@@ -10,7 +10,7 @@ toc-depth: 3
 ```{=html}
 <section class="project-overview" aria-label="Project overview">
   <div class="project-overview-media bronchoscope-hero-media">
-    <img src="Images/bronchoscope/bronchoscope-cad.png" alt="CAD model of the pediatric bronchoscope">
+    <img src="Images/bronchoscope/bronchoscope-cad.png" alt="CAD model of the three-channel pediatric bronchoscope tube with its anesthesia port">
   </div>
   <div class="project-overview-body">
     <span class="tag">Partnerships for Global Surgery · Sponsored engineering project</span>
@@ -18,9 +18,9 @@ toc-depth: 3
       <img src="Images/bronchoscope/pgs-wordmark.svg" alt="Partnerships for Global Surgery" loading="lazy">
     </a>
     <p><strong>Project brief</strong><br>
-    Develop an affordable, durable pediatric rigid bronchoscopy system for foreign-body removal in resource-constrained clinical settings.</p>
+    Develop an affordable, durable pediatric rigid bronchoscopy system for foreign-body removal that can be made in the United States and reused in low- and middle-income countries.</p>
     <p><strong>My focus</strong><br>
-    Distal-camera selection and integration, endoscope heat testing, camera-cleaning concepts, and handle ideation.</p>
+    Distal-camera selection and integration, endoscope encasing drawings, endoscope heat testing, camera-cleaning prototypes, and early handle ideation.</p>
     <p><strong>Engineering areas</strong><br>
     Medical-device design, miniature optics, thermal testing, prototyping, design for cleaning, and verification planning.</p>
   </div>
@@ -28,115 +28,185 @@ toc-depth: 3
 ```
 
 ::: {.project-facts}
-<div><span>Camera diameter</span><strong>2.0 mm</strong></div>
-<div><span>Video output</span><strong>720 × 720 at 30 fps</strong></div>
-<div><span>Bronchoscope OD</span><strong>5.7 mm</strong></div>
-<div><span>Development status</span><strong>In progress</strong></div>
+<div><span>Bronchoscope tube</span><strong>5.7 mm OD · 30 cm</strong></div>
+<div><span>Camera</span><strong>2.0 mm · 720 × 720 @ 30 fps</strong></div>
+<div><span>Endoscope encasing</span><strong>2.5 mm OD titanium</strong></div>
+<div><span>Status</span><strong>Fall design done · spring testing</strong></div>
 :::
 
 ::: {.callout-warning}
 ## Work in progress
 
-This page documents an active **Harvey Mudd Engineering Clinic** project. The hardware shown is developmental, the specifications below are design targets or preliminary observations, and the system has **not** completed verification or clinical validation. Spring work will focus on manufacturing, iteration, and simulated-use testing.
+This page documents an active **Harvey Mudd Engineering Clinic** project and reflects the team's **December 2026 midyear report**. The fall semester produced the design, printed prototypes, and preliminary tests. The hardware is developmental, most results are qualitative or from a few trials, and the system has **not** completed verification or clinical validation.
 :::
 
 ## Sponsored project context
 
-This is a sponsored engineering project with **Partnerships for Global Surgery**, developed by a seven-person Harvey Mudd Engineering Clinic team in collaboration with clinical and engineering advisors. The project responds to the cost, fragility, maintenance, training, and supply-chain barriers that can limit access to pediatric rigid bronchoscopy equipment.
+This is a sponsored project with **Partnerships for Global Surgery (PGS)**, a nonprofit that partners with hospitals in low- and middle-income countries, including Ayder Comprehensive Specialized Hospital in Mekelle, Ethiopia. A seven-person Harvey Mudd Clinic team is building on a 2025–2026 Brigham Young University design, working with a faculty advisor and PGS liaisons that include a pediatric otolaryngologist.
 
-The team is designing for pediatric patients from approximately **9 months to 6 years old**. Affordability goals place the desired system cost below **$5,000**, with a required ceiling below **$10,000**. These are targets, not demonstrated final-device performance.
+Children often inhale small objects such as nuts, beads, or coins, and a rigid bronchoscope is the standard tool for removing them. A minimum commercial setup can cost **$100,000–$150,000** and needs many parts assembled in a set order. In one hospital study, **70%** of staff without specialized training could not assemble a conventional pediatric bronchoscope. The team is targeting:
 
-The proposed system contains five connected subsystems: the rigid bronchoscope tube, handle, distal-camera endoscope, forceps, and suction. Current work has concentrated on the tube, handle, and endoscope; forceps development, manufacturing, and full-system testing remain future work.
+- patients from about **9 months to 6 years old**, starting with the smallest size because it is the most space-constrained;
+- a system cost below **$5,000** (with a hard ceiling of **$10,000**);
+- a **System Usability Scale score of at least 75**, so clinicians new to the procedure can use it after training;
+- reprocessing that meets **WHO** guidelines for reusable devices. In the U.S. a bronchoscope is an FDA **Class II** device that needs a 510(k).
 
-## My contributions
+The system has five parts: the **bronchoscope tube, handle, endoscope, forceps, and suction**. A conventional Karl Storz setup has about twelve. The fall semester focused on the tube, handle, and endoscope.
 
-I have worked on three endoscope-centered subteams:
+## Bronchoscope tube
 
-- **Camera and handle architecture:** selected a miniature distal camera with teammates and generated handle concepts for controlled camera positioning.
-- **Camera cleaning:** prototyped approaches for restoring visibility when saliva or mucus obscures the distal window.
-- **Thermal characterization:** helped develop and perform heat testing to understand camera temperature rise and guide cooling and packaging decisions.
+The tube runs through the mouth and larynx into the trachea and main bronchi. It holds the airway open and guides every other tool. It is designed in stainless steel and sized for the smallest patients in scope: **5.7 mm outer diameter, 5.0 mm inner diameter, and 30 cm long**, with a **0.35 mm** wall to leave as much room as possible for instruments.
 
-Because the project is collaborative and ongoing, these contributions sit within a broader team effort spanning the bronchoscope tube, ergonomics, forceps, suction, manufacturing, and verification.
-
-## From CAD to manufactured hardware
-
-::: {.bronchoscope-gallery}
-::: {.bronchoscope-figure}
-![CAD model showing the handle, viewing head, and long rigid shaft.](Images/bronchoscope/bronchoscope-cad.png){#fig-bronchoscope-cad fig-alt="CAD model of the pediatric bronchoscope"}
-
-**CAD iteration.** The model establishes the overall shaft, viewing head, handle, and internal packaging envelope before committing to manufactured hardware.
+::: {.fig-wide}
+![](Images/bronchoscope/tube-side.png){fig-alt="CAD side view of the full bronchoscope tube with a curved anesthesia port"}
 :::
 
-::: {.bronchoscope-figure}
-![Manufactured pediatric bronchoscope prototype.](Images/bronchoscope/bronchoscope-prototype.png){#fig-bronchoscope-prototype fig-alt="Manufactured pediatric bronchoscope prototype"}
+::: {.fig-grid .fig-grid-3}
+::: {.fig-card}
+![](Images/bronchoscope/tube-proximal.png){fig-alt="CAD view of the proximal end showing the three channel openings and the anesthesia connector below"}
 
-**Current hardware prototype.** This developmental device provides a basis for checking reach, packaging, handling, and interfaces. It is not the completed or clinically validated system.
+**Proximal end.** The channels open to a 15.8 mm entrance so tools go in easily, even without the handle. The anesthesia port curves back so its tubing runs along the scope and the surgeon's arm, not across the child's face.
+:::
+
+::: {.fig-card}
+![](Images/bronchoscope/tube-cross-section.png){fig-alt="CAD cross-section showing a round upper channel and two lower working channels"}
+
+**Three channels.** A **2.6 mm** round channel guides the endoscope. The two lower channels are interchangeable and take forceps or suction (up to a 5 Fr tube), so the tools can't tangle.
+:::
+
+::: {.fig-card}
+![](Images/bronchoscope/tube-distal-tip.png){fig-alt="CAD view of the beveled distal tip with two rectangular ventilation slots"}
+
+**Distal tip.** A bevel eases passage through the vocal cords. Staggered **5 × 1.5 mm** slots on each side let oxygen and anesthesia reach the airway.
 :::
 :::
 
-The CAD and hardware prototype represent the design at different levels of fidelity. The CAD model makes geometry and component placement easier to revise; physical prototypes reveal assembly, handling, and interface issues that are difficult to judge from a screen. Both are expected to change as testing continues.
+### Choosing where the channels end
 
-## System architecture
+The internal channels stop **8 mm** before the distal tip. In the previous design they ran all the way to the tip, and because the camera sat directly above the forceps channel, the camera could not see the forceps until they were already in the airway. We resin-printed tips with channels ending at 0, 4, 8, and 12 mm and watched a dummy forceps exit through the live camera feed.
 
-The current bronchoscope concept uses a **30 cm** rigid tube with a **5.7 mm outer diameter** and **5.0 mm inner diameter** for the smallest target patient group. The internal lumen is divided into three channels: a **2.6 mm camera channel** and two larger working channels that can carry forceps and suction. The channels end before the distal tip so the operator can see instruments as they enter the airway model.
+::: {.fig-grid .fig-grid-3}
+::: {.fig-card}
+![](Images/bronchoscope/channel-0mm.jpg){fig-alt="Camera view where the forceps appear only at the edge of the frame"}
 
-The overall design must maintain visualization while supporting tool manipulation, ventilation and anesthesia flow, and suction. That makes the project a system-integration problem rather than only a camera-packaging problem.
+**0 mm.** The forceps leave the scope outside the camera's view.
+:::
 
-## Miniature endoscope integration
+::: {.fig-card}
+![](Images/bronchoscope/channel-8mm.jpg){fig-alt="Camera view showing the forceps inside the tube before it exits"}
 
-The endoscope concept places a **2.0 mm distal camera** with integrated illumination inside a roughly **2.5 mm outer-diameter rigid encasing**. That leaves very little radial space for alignment, wiring, a protective sapphire window, sealing features, and manufacturing tolerance.
+**8 mm (chosen).** The forceps are visible before and during their exit, and the channels still support them.
+:::
 
-```{mermaid}
-flowchart LR
-  CLIN[Clinical visualization needs] --> OPT[Camera, window, and illumination]
-  OPT --> SHAFT[2.5 mm rigid shaft envelope]
-  SHAFT --> HANDLE[Handle and viewing-direction mechanism]
-  HANDLE --> USE[Usable field of view]
+::: {.fig-card}
+![](Images/bronchoscope/channel-12mm.jpg){fig-alt="Camera view showing the forceps clearly but with less channel support"}
 
-  CLEAN[Cleaning and sterilization] --> SEAL[Sealing and material choices]
-  SEAL --> SHAFT
-  HEAT[Camera and LED heat] --> OPT
-  DUR[Repeated-use durability] --> HANDLE
-```
+**12 mm.** The best view, but the tools were harder to control and more likely to tangle.
+:::
+:::
 
-The selected camera is designed to provide a **720 × 720 color feed at 30 frames per second** through a USB backend. A hardware control supports white-balance calibration. These capabilities still need to be evaluated in representative lighting, working-distance, fogging, and simulated-airway conditions.
+The PGS liaisons reviewed the videos and agreed with the 8 mm choice. They also confirmed that the camera's field of view was wide enough that it does not need to tilt.
 
-A preliminary bench observation recorded a camera temperature of approximately **47.2 °C after 15 minutes** of continuous operation. That result informs the design, but it is not a completed thermal verification. The planned test places the camera in a body-temperature mock-airway environment and compares its maximum temperature against the team's draft acceptance criterion.
+::: {.fig-wide}
+![](Images/bronchoscope/tube-drawing.png){fig-alt="Engineering drawing of the outer bronchoscope tube with section and detail views"}
 
-## Design questions
+**Tube drawing.** Prepared so the tube can be machined in aluminum over winter break for spring testing.
+:::
 
-| Area | Current engineering question | Evidence needed |
+## Endoscope
+
+Most commercial scopes relay the image through a fragile glass rod-lens telescope, which is one of the most expensive and most often repaired parts of the system. Our endoscope instead puts a **2 mm camera at the distal tip**, so there is no glass rod to break.
+
+### Camera
+
+The camera is a **COMedia muC112L2S** (OmniVision OCHFA10 sensor): **2.0 mm in diameter and 5 mm long**, with two built-in LEDs and a **720 × 720, 30 fps** color feed. A 1 m cable runs to a **C8209HL** USB module, which shows up as a standard USB camera on any monitor, laptop, or tablet. The module has a white-balance calibration button and two programmable buttons that could add snapshot or recording.
+
+We compared it with the previous team's 400 × 400 camera, with both cameras placed where they exit the channels:
+
+::: {.fig-grid}
+::: {.fig-card}
+![](Images/bronchoscope/camera-previous.jpg){fig-alt="Blurrier camera image of a yellow foreign body inside a ribbed tube"}
+
+**Previous camera,** after calibrating white balance and setting the LEDs to maximum.
+:::
+
+::: {.fig-card}
+![](Images/bronchoscope/camera-current.jpg){fig-alt="Sharper camera image of the same yellow foreign body with visible surface texture"}
+
+**Current camera,** straight out of the box.
+:::
+:::
+
+The new camera shows much sharper detail, and the foreign body's edges stand out clearly from its surroundings. It produced a balanced image without calibration, while the old camera had a green-yellow cast until it was adjusted. The trade-offs: more glare and noise in bright areas, and LED brightness can't be adjusted. After seeing the live feed in person, the liaisons preferred the new camera and dropped their original request for 1080p video.
+
+### Encasing
+
+The camera sits in a **rigid titanium tube, 2.5 mm OD and 2.2 mm ID (0.15 mm wall)**, sealed at the end with a **sapphire window**. A rigid shaft responds the same way to every small adjustment, which the handle's fine-movement control depends on; a flexible one would bend or go slack. Titanium is light and strong, resists corrosion, and conducts heat poorly. Sapphire resists scratches and protects the lens from fluids and impact.
+
+::: {.fig-wide}
+![](Images/bronchoscope/endoscope-encasing-drawing.png){fig-alt="Engineering drawing of a 400 mm titanium tube with 2.25 and 2.50 mm diameters and a sapphire lens detail"}
+
+**Encasing drawing.** A 400 mm titanium tube, long enough to pass the 30 cm bronchoscope, with a 2.2 mm sapphire lens sealed flush at one end. How to join the camera, window, and tube in production is still an open question for the manufacturer.
+:::
+
+### Heat testing
+
+An endoscope can't be allowed to heat the airway lining. The team's limits are **60 °C for the bare camera module** and **41 °C for any endoscope surface that touches the patient**. Some commercial endoscope tips have been measured between about 59 °C and 105 °C. The camera draws 100 mA even on standby, so it heats as soon as it is plugged in.
+
+We taped a thermocouple to the camera tip, placed it in a 3D-printed mock airway, sealed it in a bag, and submerged it in a water bath near body temperature. We repeated the test in open air for comparison.
+
+::: {.fig-grid}
+::: {.fig-card}
+![](Images/bronchoscope/heat-water-bath.png){fig-alt="Line chart: camera temperature rises from about 37 to 46 degrees Celsius over 600 seconds while airway temperature stays near 35"}
+
+**Water bath (Trial 2).** The camera rose from 36.8 °C to **45.9 °C** in 10 minutes. The mock airway stayed between 35.0 and 35.6 °C.
+:::
+
+::: {.fig-card}
+![](Images/bronchoscope/heat-open-air.png){fig-alt="Line chart: open-air camera temperature rises quickly to about 43 degrees and levels off near 44 to 47 degrees"}
+
+**Open air.** The camera rose from 24.0 °C to 44.4 °C in 10 minutes and peaked near **47 °C** over about 15 minutes.
+:::
+:::
+
+The bare camera stays well under its 60 °C limit, but it is above 41 °C, so the encasing has to keep patient-facing surfaces cooler. That still needs to be shown by testing the full endoscope. Three of the four trials were excluded: two because the thermocouple lost contact, and one that ended at 80 seconds. Future trials need consistent thermocouple contact and controlled airflow through the mock airway.
+
+## Handle and fine endoscope control
+
+The handle attaches to the tube and lines its channels up with the tube's channels. A silicone seal with slits over the entrance lets tools in while blocking most of the ventilation gas. The key idea is that the surgeon can hold and steady the scope with one hand and use **a finger on that same hand** to advance or retract the endoscope. The other hand stays free for forceps or suction. The team is developing two thumb-driven concepts and will choose between them in the spring: a direct push-and-pull mechanism with a fixed travel limit, and a friction scroll wheel. In both, the endoscope is pushed in by hand to the end of the channels, and the mechanism takes over from there.
+
+## Forceps and suction
+
+The liaisons ranked custom forceps as a lower priority, so in the fall we compared four existing alligator-jaw forceps. Two users used each one to retrieve four non-organic objects from a 10 mm mock airway.
+
+| Forceps | Avg. time (s) | Avg. grasps |
 |---|---|---|
-| Camera packaging | Can the camera, wiring, and protective features fit inside the shaft without damaging the optical path? | Cross-sectional fit checks, assembly trials, and tolerance analysis |
-| Visualization | Is the 720 × 720 feed functionally sufficient at clinically relevant distances? | White-balance, frame-rate, latency, working-distance, and simulated-use tests |
-| Distal sealing | Can the camera be protected behind a sealed window without creating glare, distortion, or fluid ingress? | Leak testing and optical comparison before and after sealing |
-| Thermal behavior | Do the camera and LEDs remain within acceptable temperatures during a procedure? | Instrumented temperature testing over the expected operating time |
-| Cleaning | Can visibility be restored quickly after simulated saliva or mucus obscures the distal window? | Timed cleaning cycles and before/after image scoring |
-| Handling | Does the handle support controlled positioning and viewing-direction adjustment? | Ergonomic evaluation and repeatability testing with clinicians |
-| Integrated use | Can users locate and retrieve representative foreign bodies through the live video feed? | Simulated-airway trials with forceps, suction, fog, and representative objects |
+| Rigid, scissor handle | 28.4 | **2.0** |
+| Flexible, scissor handle | 28.3 | 2.9 |
+| Plastic, syringe handle | **25.1** | 2.8 |
+| Metal, syringe handle | 40.1 | 3.5 |
 
-## Engineering trade-offs
+The rigid scissor-handle forceps needed the fewest grasps. With only two testers the numbers are preliminary, and technique clearly mattered. The spring plan adds more testers and organic objects such as peanuts, raisins, and beans, which are softer and more likely to break apart. Suction uses the hospital's central vacuum through either lower channel.
 
-### Optical access versus protection
+## Previous design
 
-A protective window can isolate the camera from moisture and cleaning chemicals, but every additional optical interface can introduce reflection, fogging, contamination, or distortion. Window material, thickness, surface finish, and camera spacing therefore affect both sealing and image quality.
+::: {.fig-wide}
+![](Images/bronchoscope/bronchoscope-prototype.png){fig-alt="Previous team's straight metal bronchoscope with a silicone proximal seal and side port"}
 
-### Small diameter versus assembly margin
+**2025–2026 BYU design.** The previous team's multi-channel metal bronchoscope and silicone proximal seal, which our design builds on. Our changes so far: channels shortened to 8 mm from the tip, a sharper camera, a rigid titanium encasing, a curved anesthesia port, and a handle for one-handed endoscope control.
+:::
 
-The narrow shaft is valuable for pediatric use, but the difference between the camera diameter and tube diameter leaves little room for alignment and tolerance. A design that fits nominal CAD dimensions may still be difficult to assemble consistently, so prototype fit checks are essential.
+## Open questions
 
-### Illumination versus heat
+| Area | Current question | Evidence needed |
+|---|---|---|
+| Endoscope assembly | How to seal the camera, sapphire window, and titanium tube together reliably at a 0.15 mm wall | Manufacturer input, assembly trials, leak testing |
+| Thermal | Does the full encasing keep patient-facing surfaces under 41 °C? | Water-bath tests of the full endoscope with controlled airflow |
+| Visualization | Is the image good enough to locate and grasp objects through fog and saliva? | White-balance, latency, working-distance, and simulator trials (pass at an average visualization rating of 4/5 or higher) |
+| Cleaning | Can the view be restored in under 10 s during a procedure? | Timed cleaning cycles with artificial mucus; currently a stretch goal |
+| Handle | Push-and-pull or scroll wheel? Which attachment method? | Prototype iteration and SUS usability testing |
+| Sterilization | What initial sterilization and reprocessing methods work in target hospitals? | Regulatory documents and specialist input |
 
-More LED output can improve visibility, but it also adds heat inside a confined metal package. Illumination performance must therefore be evaluated together with temperature rise rather than as a separate subsystem.
+## Spring plan
 
-### Reuse versus serviceability
-
-Sealing the device permanently may improve protection, while a serviceable design may be easier to repair or replace. The eventual architecture must balance cleaning, durability, manufacturing, sterilization, and the practical maintenance capabilities of the intended hospitals.
-
-## Current stage and verification plan
-
-The project is currently in **requirements development, detailed design, and preliminary prototype evaluation**. The fall work establishes system architecture, design criteria, early prototypes, and test protocols; it does not represent a finished device.
-
-Planned spring work includes manufacturing the current design, testing it in simulated bronchoscopy conditions, revising failed or weak areas, and producing a later prototype for another round of verification. Draft tests cover usability, thermal behavior, image quality, camera cleaning, and foreign-object removal. Results will determine which requirements are actually met and which subsystems need further iteration.
-
-Even after those tests, additional professional, regulatory, reprocessing, and clinical work would be required before the system could be considered ready for patient use.
+Spring runs from **January 19 to Projects Day on May 4, 2027**. The first weeks cover testing the aluminum tube and endoscope tube machined over winter break, along with finalizing the two handle concepts. The team aims to have a full system by about week eight, then run usability, heat, image-quality, cleaning, and foreign-object removal tests, including simulator trials in the left and right bronchus. PGS plans to pursue a patent and regulatory approval after the project. Even after spring testing, the system would need professional testing, reprocessing validation, and clinical work before it could be used on patients.

@@ -9,9 +9,9 @@ subtitle: "Selected design, prototyping, and verification work"
 
 **Partnerships for Global Surgery · Sponsored engineering project · 2026–present**
 
-A pediatric rigid bronchoscope should remain usable and durable in hospitals with very different resources. I’m working with a seven-person Clinic team and clinical advisors on an affordable system that integrates a rigid tube, handle, distal-camera endoscope, forceps, and suction. My contributions include miniature-camera selection and integration, handle ideation, camera-cleaning prototypes, and thermal testing. The current concept uses a **2.0 mm camera**, a **5.7 mm outer-diameter bronchoscope**, and a **720 × 720, 30 fps** video feed.
+A pediatric rigid bronchoscope should remain usable and durable in hospitals with very different resources. I’m working with a seven-person Clinic team and clinical advisors on an affordable system that integrates a rigid tube, handle, distal-camera endoscope, forceps, and suction. My contributions include miniature-camera selection and integration, the endoscope encasing drawing, camera-cleaning prototypes, and heat testing. The fall design uses a **5.7 mm**, three-channel stainless-steel tube whose channels end 8 mm before the tip so the camera can see the forceps exit, plus a **2.0 mm, 720 × 720** distal camera in a **2.5 mm titanium** encasing.
 
-*Current stage:* Work in progress—requirements development, detailed design, and preliminary prototype evaluation. Manufacturing, simulated-use testing, iteration, and broader validation remain ahead.
+*Current stage:* Fall design and midyear report complete. In the spring the team will test the machined tube and endoscope, choose a handle design, and run simulated-use tests.
 
 [Read the full bronchoscope project →](pediatric-bronchoscope.qmd){.text-link}
 
@@ -47,13 +47,13 @@ Implemented a hierarchical 32-bit RISC-V processor in SystemVerilog with a contr
 
 [Read the full processor project →](multicycle-processor.qmd){.text-link}
 
-## Laser tag system {#laser-tag-system}
+## Cowboy Showdown: IR laser tag duel {#laser-tag-system}
 
-**Microprocessors project · 2026 · in progress**
+**Microprocessors final project · 2026**
 
-Developing an infrared laser-tag game with two blasters and two vests. The system concept combines hit detection and three-life game logic, sound and LED feedback, and an ESP8266-based local scoreboard. The hardware architecture combines an STM32 MCU, FPGA, and a custom PCB; implementation and game testing are ongoing.
+A two-player infrared quick-draw game. Both units play an intro, wait a random 2–5 seconds, and call "DRAW!" in sync over Wi-Fi. The first valid hit wins, and the LCD shows the reaction time in milliseconds. An iCE40 FPGA sends and decodes player-ID IR packets on a 38 kHz carrier. An STM32 runs the duel state machine, DMA audio, and the LCD, and an ESP8266 links the two units and hosts a phone scoreboard. All twelve proposed specifications were demonstrated at the final checkoff.
 
-[Code and PCB repository](https://github.com/bphung-01/Laser_Tag_Code_PCB)
+[Read the full laser tag project →](laser-tag.qmd){.text-link} · [Code repository](https://github.com/bphung-01/Laser_Tag_Code_PCB){.text-link}
 
 ## More work
 

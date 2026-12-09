@@ -29,7 +29,7 @@ title-block-banner: false
 <div class="now-grid">
   <div class="now-item"><div class="now-label">Sponsored project · In progress</div><p><a href="pediatric-bronchoscope.html"><strong>Pediatric bronchoscopy</strong></a>: integrating and testing a distal-camera system for an affordable rigid scope.</p></div>
   <div class="now-item"><div class="now-label">Robotics</div><p><a href="muddsub.html"><strong>MuddSub</strong></a>: contributing to PCB design and verification for an autonomous underwater vehicle.</p></div>
-  <div class="now-item"><div class="now-label">Building</div><p><a href="projects.html#laser-tag-system"><strong>IR laser tag</strong></a>: developing blasters, vests, and a local scoreboard with STM32 and FPGA hardware.</p></div>
+  <div class="now-item"><div class="now-label">Completed</div><p><a href="laser-tag.html"><strong>Cowboy Showdown</strong></a>: a two-player IR quick-draw game with FPGA packet decoding, an STM32, and a Wi-Fi scoreboard.</p></div>
   <div class="now-item"><div class="now-label">Coursework</div><p><a href="microps.html"><strong>Microprocessors</strong></a>: documenting FPGA, STM32, sensor, and communication labs.</p></div>
 </div>
 ```
