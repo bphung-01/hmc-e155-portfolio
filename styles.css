@@ -118,3 +118,15 @@ main section[id],main h2[id] { scroll-margin-top:80px; }
 @media (max-width:700px) { .hero { grid-template-columns:1fr; gap:1.5rem; padding:1.5rem 1.25rem; margin-top:1.25rem; } .hero-photo { grid-row:1; } .hero-photo img { width:150px; height:170px; box-shadow:6px 6px 0 -1px var(--accent); } .card-grid,.lab-grid,.result-grid,.image-pair,.bronchoscope-gallery,.muddsub-board-gallery,.plot-pair { grid-template-columns:1fr; } .image-pair img { min-height:0; height:auto; } }
 @media (max-width:500px) { .now-grid { grid-template-columns:1fr; } .hero-name { font-size:2.35rem; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+
+/* Generic project figure grids (bronchoscope, laser tag) */
+.fig-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.2rem 0 1.8rem; }
+.fig-grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.fig-card { display:flex; flex-direction:column; min-width:0; padding:1rem; border:1px solid var(--line); border-radius:10px; background:#fff; }
+.fig-card figure { display:flex; flex:1; flex-direction:column; align-items:center; justify-content:center; margin:0 0 .75rem; }
+.fig-card img { width:100%; max-height:420px; object-fit:contain; }
+.fig-card p:last-child, .fig-wide p:last-child { margin-bottom:0; color:var(--muted); font-size:.92rem; }
+.fig-wide { margin:1.2rem 0 1.8rem; padding:1rem; border:1px solid var(--line); border-radius:10px; background:#fff; }
+.fig-wide figure { margin:0 0 .5rem; }
+.fig-wide img { display:block; width:100%; max-height:620px; object-fit:contain; margin:0 auto; }
+@media (max-width:700px) { .fig-grid,.fig-grid-3 { grid-template-columns:1fr; } }
